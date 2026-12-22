@@ -144,7 +144,8 @@
         paper.className = 'paper'; paper.style.width = dimensions.width + 'px'; paper.style.height = dimensions.height + 'px';
         image.alt = 'الصفحة ' + list[i] + ' من ' + total + '، ' + book.title;
         image.width = book.pageImages.width; image.height = book.pageImages.height;
-        image.draggable = false; paper.appendChild(image); return paper;
+        image.draggable = false; paper.appendChild(image);
+        appendContents(paper,list[i]); return paper;
       });
       stopTurn(); spread.replaceChildren.apply(spread, nodes);
       stage.scrollTop = 0; stage.scrollLeft = 0;
@@ -168,7 +169,7 @@
         loadPage(n, false, true, false).then(function (detail) {
           if (ticket !== generation || zoom <= 1) return;
           detail.alt = 'الصفحة ' + n + ' من ' + total + '، ' + book.title;
-          detail.draggable = false; nodes[i].replaceChildren(detail);
+          detail.draggable = false; nodes[i].replaceChildren(detail); appendContents(nodes[i],n);
         }).catch(function () { /* The readable screen image remains visible. */ });
       });
     } catch (err) {
@@ -178,6 +179,20 @@
       errorText.textContent = 'لم تصل صفحة الكتاب من الشبكة. أعد المحاولة، أو افتح ملف PDF الأصلي.';
       error.hidden = false;
     }
+  }
+  function appendContents(paper,n) {
+    var entries=book.contents && book.contents[String(n)];
+    if(!entries)return;
+    entries.forEach(function(entry){
+      var button=document.createElement('button');
+      button.type='button';button.className='toc-page-link';
+      button.setAttribute('aria-label',entry.title+'، الصفحة '+entry.page);
+      button.title=entry.title;
+      button.style.top=entry.top+'%';button.style.height=entry.height+'%';
+      button.style.left=entry.left+'%';button.style.width=entry.width+'%';
+      button.onclick=function(event){event.stopPropagation();go(entry.page);};
+      paper.appendChild(button);
+    });
   }
   function go(number) { wanted = clamp(number); render(wanted, true, false); }
   function nextPage() { go(wanted + visiblePages(wanted).length); }

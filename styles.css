@@ -58,3 +58,9 @@ body{background-attachment:scroll}
 .studio-credit-mark{display:grid;place-items:center;flex:none;width:38px;height:28px;border-radius:8px;background:#15111f}
 .studio-credit-mark img{display:block}
 @media(max-width:620px){.studio-credit{justify-content:center}}
+
+/* A second title, with the existing card design and accessible table of contents. */
+.home-shelf .book-entry+.book-entry,#book-results .book-entry+.book-entry{margin-top:40px;padding-top:36px;border-top:1px solid var(--line)}
+.toc-page-link{position:absolute;z-index:2;display:block;border:1px solid transparent;border-radius:3px;background:transparent;cursor:pointer;padding:0;touch-action:manipulation}
+.toc-page-link:hover,.toc-page-link:focus-visible{background:#6795b31c;border-color:#547d9c;outline:2px solid #225f80;outline-offset:1px}
+.artwork-credit{display:inline-flex;margin-top:12px;font-size:13px}

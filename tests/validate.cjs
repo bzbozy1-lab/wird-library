@@ -6,7 +6,10 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const context = {window:{}};
 vm.runInNewContext(fs.readFileSync('catalog.js','utf8'),context);
+let totalPages=0;
 for (const book of context.window.WIRD_BOOKS) {
+  totalPages+=book.pages;
+  if(book.contents){const links=Object.values(book.contents).flat();assert.equal(links.length,27);for(const link of links){assert(link.page>=1&&link.page<=book.pages);assert(link.top>=0&&link.top+link.height<=100);}}
   assert(fs.statSync(book.file).size > 0, 'PDF missing');
   assert(fs.statSync(book.cover).size > 0, 'Cover missing');
   for (let number=1;number<=book.pages;number++) {
@@ -31,4 +34,4 @@ for(const file of fs.readdirSync('.').filter(f=>f.endsWith('.html'))) {
     assert(fs.statSync(resource).isFile(),file+' -> '+resource);
   }
 }
-console.log('Validated 27 high-resolution and 27 lightweight reader pages, PDF checksum, and navigation/assets.');
+console.log('Validated '+totalPages+' high-resolution and '+totalPages+' lightweight reader pages, PDF checksum, and navigation/assets.');
