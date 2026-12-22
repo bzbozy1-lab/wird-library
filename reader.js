@@ -34,7 +34,7 @@
   $('.reader-back').href = 'book.html?id=' + encodeURIComponent(book.id);
   $('#page-number').max = total;
   document.querySelectorAll('[data-book-file]').forEach(function (a) {
-    a.href = book.file;
+    a.href = book.file + (book.edition ? '?v=' + encodeURIComponent(book.edition) : '');
     if (a.hasAttribute('download')) a.download = book.title + '.pdf';
   });
   $('.paper img').src = book.cover;
@@ -55,7 +55,7 @@
     $('#zoom-in').disabled = zoom >= 2.5;
   }
   function pageURL(n, detail) {
-    return (!detail && book.pageImages.screenBase ? book.pageImages.screenBase : book.pageImages.base) + String(n).padStart(2, '0') + '.' + (book.pageImages.extension || 'webp');
+    return (!detail && book.pageImages.screenBase ? book.pageImages.screenBase : book.pageImages.base) + String(n).padStart(2, '0') + '.' + (book.pageImages.extension || 'webp') + (book.edition ? '?v=' + encodeURIComponent(book.edition) : '');
   }
   function loadPage(n, retry, detail, background) {
     var cacheKey = (detail ? 'detail:' : 'screen:') + n;
@@ -82,7 +82,7 @@
         else finish();
       };
       image.onerror = function () { finish(new Error('page-unavailable')); };
-      image.src = pageURL(n, detail) + (retry ? '?retry=' + Date.now() : '');
+      image.src = pageURL(n, detail) + (retry ? (book.edition ? '&retry=' : '?retry=') + Date.now() : '');
     });
     cache.set(cacheKey, promise);
     // Keep a bounded working set; browser HTTP caching handles older pages.

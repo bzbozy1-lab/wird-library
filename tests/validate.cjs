@@ -9,7 +9,7 @@ vm.runInNewContext(fs.readFileSync('catalog.js','utf8'),context);
 let totalPages=0;
 for (const book of context.window.WIRD_BOOKS) {
   totalPages+=book.pages;
-  if(book.contents){const links=Object.values(book.contents).flat();assert.equal(links.length,27);for(const link of links){assert(link.page>=1&&link.page<=book.pages);assert(link.top>=0&&link.top+link.height<=100);}}
+  if(book.contents){const links=Object.values(book.contents).flat();assert.equal(links.length,book.id==='rawdat-al-uns'?57:27);for(const link of links){assert(link.page>=1&&link.page<=book.pages);assert(link.top>=0&&link.top+link.height<=100);assert(link.left>=0&&link.left+link.width<=100);}}
   assert(fs.statSync(book.file).size > 0, 'PDF missing');
   assert(fs.statSync(book.cover).size > 0, 'Cover missing');
   for (let number=1;number<=book.pages;number++) {
@@ -25,7 +25,7 @@ for (const book of context.window.WIRD_BOOKS) {
     assert(bytes.length > 1000,file+' is empty or truncated');
   }
 }
-assert.equal(crypto.createHash('sha256').update(fs.readFileSync('books/rawdat-al-uns.pdf')).digest('hex'),'9aec4a8dab713419e059466ec8ccb6229ea73fb14d53ed133b655c1da232b582');
+assert.equal(crypto.createHash('sha256').update(fs.readFileSync('books/rawdat-al-uns.pdf')).digest('hex'),'6a32bf00f4ace6c005ee842a572415c5f411b770f9e7a19e601360dd6fc3796e');
 for(const file of fs.readdirSync('.').filter(f=>f.endsWith('.html'))) {
   const html=fs.readFileSync(file,'utf8');
   for(const m of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
