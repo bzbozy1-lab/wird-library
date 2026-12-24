@@ -439,3 +439,7 @@ body.intro-active header strong{visibility:hidden}
 
 .nojs-library{position:relative;margin:90px auto 70px;width:min(680px,90%);padding:20px;color:var(--ink);background:var(--paper);line-height:2;z-index:2}
 .nojs-library a{display:block;text-decoration:underline;direction:rtl;font-size:14px;margin:10px 0}
+
+#reader-spread .reader-page .toc-page-link{position:absolute;display:block;z-index:2;min-height:0;min-width:0;margin:0;padding:0;border:0;border-radius:2px;background:transparent;box-shadow:none;cursor:pointer;touch-action:manipulation}
+#reader-spread .reader-page .toc-page-link:hover{background:rgba(112,84,107,.09);border:0}
+#reader-spread .reader-page .toc-page-link:focus-visible{outline:2px solid var(--lapis);outline-offset:-2px;background:rgba(112,84,107,.08)}
